@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+<title>Empowerment Technologies</title>
+<style>
+body {
+    background-image: url('https://cdn.wallpapersafari.com/11/19/OckxoL.jpg');
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+    margin: 0;
+    color: #f0f8ff;
+    font-family: Arial, sans-serif;
+}
+header {
+    background-color: rgba(0, 51, 102, 0.85);
+    color: #e0f7fa;
+    padding: 1.5em 0;
+    text-align: center;
+}
+nav {
+    background-color: rgba(0, 77, 102, 0.9);
+    overflow: visible;
+    position: relative;
+    z-index: 2000;
+}
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+nav ul li {
+    position: relative;
+    margin: 0;
+}
+nav ul li a {
+    display: block;
+    padding: 15px 20px;
+    color: #e0f7fa;
+    text-decoration: none;
+    text-align: center;
+    white-space: nowrap;
+    cursor: pointer;
+}
+nav ul li a:hover, nav ul li a:focus {
+    background-color: rgba(0, 188, 212, 0.7);
+    color: black;
+}
+nav ul li .dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: rgba(0, 77, 102, 0.95);
+    min-width: 160px;
+    padding: 6px 0;
+    margin: 6px 0 0 0;
+    flex-direction: column;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+    border-radius: 6px;
+    z-index: 3000;
+}
+nav ul li .dropdown li {
+    width: 100%;
+    margin: 0;
+}
+nav ul li .dropdown li a {
+    padding: 10px 18px;
+    color: #00303a;
+    background-color: #e0f7fa;
+    display: block;
+}
+nav ul li .dropdown li a:hover, nav ul li .dropdown li a:focus {
+    background-color: #00bcd4;
+    color: white;
+}
+nav ul li:hover > .dropdown, nav ul li.open > .dropdown {
+    display: flex;
+}
+main {
+    padding: 30px;
+    text-align: left;
+    max-width: 800px;
+    margin: 20px auto;
+    background-color: rgba(255, 255, 255, 0.0);
+    border-radius: 8px;
+    color: #f0f8ff;
+}
+footer {
+    background-color: rgba(0, 51, 77, 0.9);
+    color: #e0f7fa;
+    text-align: center;
+    padding: 15px 0;
+    position: fixed;
+    width: 100%;
+    bottom: 0;
+}
+section {
+    padding: 20px;
+    margin-top: 30px;
+    background-color: rgba(0, 0, 0, 0.3);
+    border-radius: 8px;
+    display: none;
+    color: #f0f8ff;
+}
+section.active {
+    display: block;
+}
+.names-list ul {
+    list-style: disc;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+}
+.names-list li {
+    font-size: 1.1em;
+    color: #f0f8ff;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+}
+.subject-img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 15px auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+.member-img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+    margin: 15px auto;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+}
+@media (max-width: 700px) {
+    nav ul {
+        justify-content: center;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+    nav ul li .dropdown {
+        left: auto;
+        right: 0;
+    }
+}
+</style>
+</head>
+<body>
+<header>
+    <h1 style="font-style: italic; font-weight:bold; font-size:2em;">"Welcome to Empowerment Technologies!"</h1>
+    <p>Your go-to source for Empowerment Technologies resources</p>
+</header>
+<nav>
+    <ul>
+        <li><a href="#" id="home-link">Home</a></li>
+        <li><a class="show-section" data-target="about-section">About</a></li>
+        <li>
+            <a class="has-sub">Subjects ▾</a>
+            <ul class="dropdown">
+                <li><a class="show-section" data-target="science-section">Science</a></li>
+                <li><a class="show-section" data-target="etech-section">Etech</a></li>
+                <li><a class="show-section" data-target="math-section">Math</a></li>
+            </ul>
+        </li>
+        <li>
+            <a class="has-sub">Members ▾</a>
+            <ul class="dropdown">
+                <li><a class="show-section" data-target="alyssa-section">Alyssa Kate Cabansag</a></li>
+                <li><a class="show-section" data-target="abdel-section">Abdel Quddhosh Macabuat</a></li>
+                <li><a class="show-section" data-target="agatha-section">Agatha Khessia Leigh Dulig</a></li>
+                <li><a class="show-section" data-target="amelia-section">Amelia Eera Remigio</a></li>
+                <li><a class="show-section" data-target="mark-section">Do. Mark Ethan Metran</a></li>
+                <li><a class="show-section" data-target="ejay-section">Ejay Gatdula</a></li>
+                <li><a class="show-section" data-target="frances-section">Frances Joyce Suazo</a></li>
+                <li><a class="show-section" data-target="john-section">John Arnold Libao</a></li>
+                <li><a class="show-section" data-target="sabrina-section">Sabrina Josedel Guevarra</a></li>
+            </ul>
+        </li>
+    </ul>
+</nav>
+<main>
+    <section class="team-section active">
+        <h1 style="text-align:center;">Group 5</h1>
+        <div class="names-list">
+            <ul>
+                <li>Alyssa Kate Cabansag</li>
+                <li>Abdel Quddhosh Macabuat</li>
+                <li>Agatha Khessia Leigh Dulig</li>
+                <li>Amelia Eera Remigio</li>
+                <li>Do. Mark Ethan Metran</li>
+                <li>Ejay Gatdula</li>
+                <li>Frances Joyce Suazo</li>
+                <li>John Arnold Libao</li>
+                <li>Sabrina Josedel Guevarra</li>
+            </ul>
+        </div>
+    </section>
+<section id="about-section">
+    <h1>About This Website</h1>
+    <p>This website is a student-created project for the subject <strong>Empowerment Technologies</strong>, designed by <strong>Group 5</strong>. It serves as an informative platform to showcase lessons in core subjects such as <strong>Science</strong>, <strong>Mathematics</strong>, and <strong>Empowerment Technology (ETECH)</strong>. It also highlights each group member with personal profiles, quotes, and contact information.</p>
+    <p>The site offers a clean, responsive layout with an interactive navigation bar, dropdown menus, and visually appealing member and subject sections. It aims to both educate and reflect the creativity and teamwork of the group behind it.</p>
+</section>
+    <!-- Subjects -->
+    <section id="science-section">
+        <h1>Science</h1>
+        <p>Science is a systematic and evidence-based pursuit to understand the natural and social world through observation and experimentation. It involves a process of asking questions, formulating testable hypotheses, collecting and analyzing data, and building knowledge that is continually updated and refined over time. Science can also refer to the existing body of knowledge acquired through this process. Science is a way of learning about the world by observing, asking questions, and testing ideas to gain knowledge and understanding of the natural world. It involves using a systematic method, often called the scientific method, to test ideas and explain how and why things happen through evidence-based experiments and observations.</p>
+    </section>
+
+    <section id="etech-section">
+        <h1>Empowerment Technology</h1>
+        <p>ETECH or Empowerment Technology is literally about technologies. It teaches us about on how handling a technology well, it gives tips, guidelines and etc. Technology got never out of style nowadays. Almost all of teenagers have this for communication, entertainment, getting updates, and many more. It necessary nowadays that’s why we need to learn more about it. The ETECH subject helps us to be able to know more about technology. Information  and communication technology or ICT, world wide web, internet, static and dynamic web pages, key features, Semantic web, Several problems about web 3.0, Mobile technologies, trends in ICT, Mobile OS, How to be safe online, Internet threats and many more are the lessons that we tackled and learned about.</p>
+    </section>
+
+    <section id="math-section">
+        <h1>Mathematics</h1>
+        <p>Mathematics is the scientific study of numbers, quantities, space, structure, and change using logic and reasoning to find patterns and solve problems. It's a universal language for describing and understanding the world around us, used in everything from daily calculations and engineering to natural science and medicine. Mathematics is one of the most important subjects. Mathematics is a subject of numbers, shapes, data, measurements and also logical activities. It has a huge scope in every field of our life, such as medicine, engineering, finance, natural science, economics, etc. We are all surrounded by a mathematical world. The concepts, theories and formulas that we learn in Maths books have huge applications in real-life. To find the solutions for various problems we need to learn the formulas and concepts. Therefore, it is important to learn this subject to understand its various applications and significance.</p>
+    </section>
+
+    <!-- Members -->
+    <section id="alyssa-section">
+        <h1>Alyssa Kate Cabansag</h1>
+        <img src="https://i.imgur.com/S8tNEf7.png" alt="Alyssa Kate Cabansag" class="member-img">
+        <div style="text-align:center; margin-top:10px;">
+            <p>16 years old</p>
+            <p><a href="mailto:alyssakate.cabansag.mnl@eac.edu.ph" style="color:#4da6ff; text-decoration:underline;">alyssakate.cabansag.mnl@eac.edu.ph</a></p>
+            <p>"A dreamer chasing the stars."</p>
+        </div>
+    </section>
+
+    <section id="abdel-section">
+        <h1>Abdel Quddhosh Macabuat</h1>
+        <img src="https://i.imgur.com/KdQmOCQ.png" alt="Abdel Quddhosh Macabuat" class="member-img">
+        <div style="text-align:center; margin-top:10px;">
+            <p>16 years old</p>
+            <p><a href="mailto:
+abdel-quddhosh.macabuat.mnl@eac.edu.ph" style="color:#4da6ff; text-decoration:underline;">
+abdel-quddhosh.macabuat.mnl@eac.edu.ph</a></p>
+            <p>"The tech wizard of the group."</p>
+        </div>
+    </section>
+
+    <section id="agatha-section">
+        <h1>Agatha Khessia Leigh Dulig</h1>
+        <img src="https://i.imgur.com/wgqkaMs.png.png " alt="Agatha Khessia Leigh Dulig" class="member-img">
+        <div style="text-align:center; margin-top:10px;">
+            <p>16 years old</p>
+            <p><a href="mailto:
+agathakhessialeigh.dulig.mnl@eac.edu.ph" style="color:#4da6ff; text-decoration:underline;">
+agathakhessialeigh.dulig.mnl@eac.edu.ph</a></p>
+            <p>"Living life one smile at a time."</p>
+        </div>
+    </section>
+
+    <section id="amelia-section">
+        <h1>Amelia Eera Remigio</h1>
+        <img src="https://i.imgur.com/yhzW44I.jpeg" alt="Amelia Eera Remigio" class="member-img">
+        <div style="text-align:center; margin-top:10px;">
+            <p>16 years old</p>
+            <p><a href="mailto:ameliaeera.remigio.mnl@eac.edu.ph
+" style="color:#4da6ff; text-decoration:underline;">ameliaeera.remigio.mnl@eac.edu.ph
+</a></p>
+            <p>" Strive with Faith, Succeed with Purpose, and Soar Towards the Future."</p>
+        </div>
+    </section>
+
+    <section id="mark-section">
+        <h1>Do. Mark Ethan Metran</h1>
+        <img src="https://i.imgur.com/YXALbKZ.png" alt="Do. Mark Ethan Metran" class="member-img">
+        <div style="text-align:center; margin-top:10px;">
+            <p>16 years old</p>
+            <p><a href="mailto:domarkethan.metran.mnl@eac.edu.ph
+" style="color:#4da6ff; text-decoration:underline;">domarkethan.metran.mnl@eac.edu.ph
+</a></p>
+            <p>"Focused on goals, driven by passion."</p>
+        </div>
+    </section>
+
+    <section id="ejay-section">
+        <h1>Ejay Gatdula</h1>
+        <img src="https://i.imgur.com/dn9Yfdi.png" alt="Ejay Gatdula" class="member-img">
+        <div style="text-align:center; margin-top:10px;">
+            <p>16 years old</p>
+            <p><a href="mailto:ejay.gatdula.mnl@eac.edu.ph
+" style="color:#4da6ff; text-decoration:underline;">ejay.gatdula.mnl@eac.edu.ph
+</a></p>
+            <p>"Keep grinding, success will follow."</p>
+        </div>
+    </section>
+
+    <section id="frances-section">
+        <h1>Frances Joyce Suazo</h1>
+        <img src="https://i.imgur.com/Ja5hxh4.jpg" alt="Frances Joyce Suazo" class="member-img">
+        <div style="text-align:center; margin-top:10px;">
+            <p>16 years old</p>
+            <p><a href="mailto:francesjoyce.suazo.mnl@eac.edu.ph
+" style="color:#4da6ff; text-decoration:underline;">francesjoyce.suazo.mnl@eac.edu.ph
+</a></p>
+            <p>"Believe in yourself and you can achieve anything."</p>
+        </div>
+    </section>
+
+    <section id="john-section">
+        <h1>John Arnold Libao</h1>
+        <img src="https://i.imgur.com/EtEAT83.png" alt="John Arnold Libao" class="member-img">
+        <div style="text-align:center; margin-top:10px;">
+            <p>16 years old</p>
+            <p><a href="mailto:johnarnold.libao.mnl@eac.edu.ph
+" style="color:#4da6ff; text-decoration:underline;">johnarnold.libao.mnl@eac.edu.ph
+</a></p>
+            <p>"Ang motto ko ay, kunting bato, kunting semento, munumento"</p>
+        </div>
+    </section>
+
+    <section id="sabrina-section">
+        <h1>Sabrina Josedel Guevarra</h1>
+        <img src="https://i.imgur.com/HUgCXzh.png" alt="Sabrina Josedel Guevarra" class="member-img">
+        <div style="text-align:center; margin-top:10px;">
+            <p>16 years old</p>
+            <p><a href="mailto:sabrina.guevarra@eac.edu.ph" style="color:#4da6ff; text-decoration:underline;">sabrina.guevarra@eac.edu.ph</a></p>
+            <p>"ala akong daddy"</p>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>&copy; 2025 Empowerment Technologies | All rights reserved.</p>
+</footer>
+
+<script>
+document.querySelectorAll('nav ul li').forEach(function(li){
+    var submenu = li.querySelector('.dropdown');
+    var trigger = li.querySelector('a.has-sub');
+    if(submenu && trigger){
+        trigger.addEventListener('click', function(e){
+            e.preventDefault();
+            var isOpen = li.classList.contains('open');
+            document.querySelectorAll('nav ul li.open').forEach(function(other){
+                if(other !== li) other.classList.remove('open');
+            });
+            if(isOpen) { 
+                li.classList.remove('open'); 
+                trigger.setAttribute('aria-expanded', 'false'); 
+            } else { 
+                li.classList.add('open'); 
+                trigger.setAttribute('aria-expanded', 'true'); 
+            }
+        });
+    }
+});
+
+document.addEventListener('click', function(e){
+    if(!e.target.closest('nav')){
+        document.querySelectorAll('nav ul li.open').forEach(function(li){
+            li.classList.remove('open');
+            var t = li.querySelector('a.has-sub');
+            if(t) t.setAttribute('aria-expanded','false');
+        });
+    }
+});
+
+document.querySelectorAll('.show-section').forEach(function(link){
+    link.addEventListener('click', function(){
+        var targetId = this.getAttribute('data-target');
+        document.querySelectorAll('main section').forEach(function(sec){
+            sec.classList.remove('active');
+        });
+        document.getElementById(targetId).classList.add('active');
+    });
+});
+
+document.querySelector('#home-link').addEventListener('click', function(e){
+    e.preventDefault();
+    document.querySelectorAll('main section').forEach(function(sec){
+        sec.classList.remove('active');
+    });
+    document.querySelector('.team-section').classList.add('active');
+});
+
+document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+        document.querySelectorAll('nav ul li.open').forEach(function(li){
+            li.classList.remove('open');
+            var t = li.querySelector('a.has-sub');
+            if(t) t.setAttribute('aria-expanded','false');
+        });
+    }
+});
+</script>
+</body>
+</html>
